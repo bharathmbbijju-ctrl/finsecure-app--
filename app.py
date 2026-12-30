@@ -2,6 +2,7 @@ import streamlit as st
 from datetime import date
 import db
 from ai_chat import render_chatbot
+from features import render_tools
 
 ADMIN_USERNAME = "your_username_here"
 
@@ -69,9 +70,9 @@ def main_page():
         st.rerun()
 
     st.title("🔐 FinSecure")
-    tab1, tab2, tab3, tab4, tab5 = st.tabs(
+    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(
         ["📊 Dashboard", "💸 Income & Expenses", "🏠 Assets", "🏦 Loans",
-         "🤖 AI Assistant"]
+         "🤖 AI Assistant", "✨ Smart Tools"]
     )
 
     # ----- Income & Expenses -----
@@ -166,6 +167,10 @@ def main_page():
     # ----- AI Assistant -----
     with tab5:
         render_chatbot(uid)
+
+    # ----- Smart Tools -----
+    with tab6:
+        render_tools(uid)
 
     # ----- Admin stats (only visible to the admin account) -----
     if st.session_state.username == ADMIN_USERNAME:
