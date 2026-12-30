@@ -3,6 +3,7 @@ from datetime import date
 import db
 from ai_chat import render_chatbot
 from features import render_tools
+from bank_import import render_import
 
 ADMIN_USERNAME = "your_username_here"
 
@@ -99,6 +100,9 @@ def main_page():
         st.subheader("All transactions")
         st.dataframe(txns)
         delete_box("transactions", txns, "del_txn")
+
+        st.divider()
+        render_import(uid)
 
     # ----- Assets -----
     with tab3:
