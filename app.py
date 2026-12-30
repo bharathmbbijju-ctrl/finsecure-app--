@@ -1,6 +1,7 @@
 import streamlit as st
 from datetime import date
 import db
+from ai_chat import render_chatbot
 
 ADMIN_USERNAME = "your_username_here"
 
@@ -62,13 +63,15 @@ def main_page():
 
     st.sidebar.write(f"Logged in as **{st.session_state.username}**")
     if st.sidebar.button("Logout"):
+        st.session_state.pop(f"chat_{uid}", None)  # clear AI chat history
         st.session_state.user_id = None
         st.session_state.username = None
         st.rerun()
 
     st.title("🔐 FinSecure")
-    tab1, tab2, tab3, tab4 = st.tabs(
-        ["📊 Dashboard", "💸 Income & Expenses", "🏠 Assets", "🏦 Loans"]
+    tab1, tab2, tab3, tab4, tab5 = st.tabs(
+        ["📊 Dashboard", "💸 Income & Expenses", "🏠 Assets", "🏦 Loans",
+         "🤖 AI Assistant"]
     )
 
     # ----- Income & Expenses -----
@@ -160,11 +163,11 @@ def main_page():
         else:
             st.bar_chart(exp.groupby("category")["amount"].sum())
 
-       # ----- Admin stats (only visible to the admin account) -----  
+    # ----- AI Assistant -----
+    with tab5:
+        render_chatbot(uid)
 
-
-
-    
+    # ----- Admin stats (only visible to the admin account) -----
     if st.session_state.username == ADMIN_USERNAME:
         st.divider()
         st.subheader("🛠 Admin: Usage stats")
