@@ -2,13 +2,15 @@ import streamlit as st
 from datetime import date
 import db
 from ai_chat import render_chatbot
-from features import render_tools
+from features import render_tools, afford, scam_shield
+from ui import apply_style, savings_banner, category_cards
 from bank_import import render_import
 
 ADMIN_USERNAME = "your_username_here"
 
 st.set_page_config(page_title="FinSecure", page_icon="🔐", layout="wide")
 db.init_db()
+apply_style()
 
 if "user_id" not in st.session_state:
     st.session_state.user_id = None
@@ -71,10 +73,14 @@ def main_page():
         st.rerun()
 
     st.title("🔐 FinSecure")
-    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(
-        ["📊 Dashboard", "💸 Income & Expenses", "🏠 Assets", "🏦 Loans",
-         "🤖 AI Assistant", "✨ Smart Tools"]
+    tab1, tab_afford, tab_scam, tab2, tab3, tab4, tab5, tab6 = st.tabs(
+        ["Home", "Can I afford it?", "Scam Shield", "Income & Expenses",
+         "Assets", "Loans", "AI Assistant", "Smart Tools"]
     )
+    with tab_afford:
+        afford(uid)
+    with tab_scam:
+        scam_shield()
 
     # ----- Income & Expenses -----
     with tab2:
@@ -151,10 +157,8 @@ def main_page():
         total_assets = assets["value"].sum()
         total_loans = loans["amount"].sum()
 
-        c1, c2, c3 = st.columns(3)
-        c1.metric("Total Income", f"₹{income:,.0f}")
-        c2.metric("Total Expenses", f"₹{expense:,.0f}")
-        c3.metric("Savings", f"₹{income - expense:,.0f}")
+        savings_banner(income, expense)
+        category_cards(txns)
 
         c4, c5, c6 = st.columns(3)
         c4.metric("Total Assets", f"₹{total_assets:,.0f}")
