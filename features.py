@@ -175,15 +175,10 @@ def loan_planner(uid):
 
 
 def render_tools(uid):
-    t1, t2, t3, t4, t5 = st.tabs(["Can I afford this?", "Scam shield",
-                                  "Regret tracker", "Work hours", "Loan planner"])
+    t1, t2, t3 = st.tabs(["Regret tracker", "Work hours", "Loan planner"])
     with t1:
-        afford(uid)
-    with t2:
-        scam_shield()
-    with t3:
         regret(uid)
-    with t4:
+    with t2:
         work_hours(uid)
-    with t5:
+    with t3:
         loan_planner(uid)
